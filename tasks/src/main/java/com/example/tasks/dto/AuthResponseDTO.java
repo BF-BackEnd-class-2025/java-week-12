@@ -2,7 +2,7 @@ package com.example.tasks.dto;
 
 public class AuthResponseDTO
 {
-    private String token;
+    private final String token;
     private String tokenType = "Bearer";
 
     public AuthResponseDTO(String token) 

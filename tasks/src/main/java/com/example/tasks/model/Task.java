@@ -1,6 +1,8 @@
 package com.example.tasks.model;
 
 import jakarta.persistence.*;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -10,16 +12,21 @@ public class Task
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Setter
     @Column(nullable=false)
     private String title;
 
+    @Setter
     private String description;
 
+    @Setter
     private LocalDateTime dueAt;
 
+    @Setter
     @Column(nullable=false)
     private boolean completed = false;
 
+    @Setter
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id")
     private User owner;
@@ -27,13 +34,8 @@ public class Task
     // getters/setters
     public Long getId() { return id; }
     public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
     public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
     public LocalDateTime getDueAt() { return dueAt; }
-    public void setDueAt(LocalDateTime dueAt) { this.dueAt = dueAt; }
     public boolean isCompleted() { return completed; }
-    public void setCompleted(boolean completed) { this.completed = completed; }
     public User getOwner() { return owner; }
-    public void setOwner(User owner) { this.owner = owner; }
 }

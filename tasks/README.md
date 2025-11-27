@@ -8,7 +8,7 @@ This project is a **backend Task Manager API** built using:
 - **BCrypt Password Hashing**
 - **DTOs & Bean Validation**
 - **Global Error Handling**
-- **JPA + H2 (or PostgreSQL)**
+- **JPA  ( PostgreSQL)**
 
 It allows users to **register**, **log in**, and **manage their own tasks** securely.
 
@@ -17,7 +17,7 @@ It allows users to **register**, **log in**, and **manage their own tasks** secu
 ## 🚀 Features
 
 | Feature                   | Description                                         |
-| ------------------------- | --------------------------------------------------- |
+|---------------------------|-----------------------------------------------------|
 | User Registration         | Create a new user with hashed password              |
 | User Login                | Returns a JWT token after successful authentication |
 | JWT Protected Routes      | Only logged-in users can access task endpoints      |
@@ -68,58 +68,36 @@ tasks/
 
 ## 🧰 Requirements
 
-| Tool                  | Version         |
-| --------------------- | --------------- |
-| Java                  | 17+             |
-| Maven                 | 3.8+            |
-| Spring Boot           | 3.x             |
-| (Optional) PostgreSQL | If not using H2 |
+| Tool        | Version |
+|-------------|---------|
+| Java        | 17+     |
+| Maven       | 3.8+    |
+| Spring Boot | 3.x     |
+| PostgreSQL  | 14+     |
 
 ---
 
 ## ⚙️ Configuration
-
-### ✅ Default: H2 In-Memory (No setup required)
-
-`application.properties`:
-
-```properties
-spring.datasource.url=jdbc:h2:mem:tasks_db;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
-spring.datasource.username=sam
-spring.datasource.password=Sam.1985
-spring.jpa.hibernate.ddl-auto=update
-
-spring.h2.console.enabled=true
-spring.h2.console.path=/h2-console
-
-app.jwt.secret=super-secret-key-change-me-please-very-long
-app.jwt.expiration-ms=86400000
-```
-
-Visit H2 Console:
-
-```txt
-http://localhost:8080/h2-console
-```
-
-JDBC URL:
-
-```properties
-jdbc:h2:mem:tasks_db
-```
-
----
-
-### 🔄 Switching to PostgreSQL (Persistent Storage)
-
 Change `application.properties` to:
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/tasksdb
+spring.application.name=task
+# Datasource config
+spring.datasource.url=jdbc:postgresql://localhost:5432/school_db
 spring.datasource.username=postgres
-spring.datasource.password=yourpassword
+spring.datasource.password=password
+
+# JPA / Hibernate config
 spring.jpa.hibernate.ddl-auto=update
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.show-sql=true
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+# JWT config
+app.jwt.secret=super-secret-key-change-me-please-very-long
+app.jwt.expiration-ms=3600000
+
+# Server config
+server.port=8080
 ```
 
 Then create DB:

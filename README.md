@@ -96,6 +96,7 @@ final-project/
 ├── controller/         # Handles requests
 ├── service/            # Business logic
 ├── repository/         # Database access
+├── mapper/             # DTO <-> Entity mapping
 ├── dto/                # Request & response DTOs
 ├── model/              # JPA entities
 ├── security/           # JWT + password hashing
